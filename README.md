@@ -10,19 +10,24 @@
 
 ## Screenshots
 
-<!-- Add 3–4 screenshots here, and ideally a short demo GIF at the very top. Example:
-![Upload a course PDF](docs/upload.png)
-![Generated quiz — review & edit](docs/review.png)
-![Student session](docs/session.png)
--->
-_Demo video and screenshots coming soon._
+**Review and edit the generated questions, then publish**
+![Quiz review screen with generated questions and highlighted answers](Docs/screenshots/review.png)
+
+| Create a quiz from a PDF | Results per question |
+|---|---|
+| ![New quiz form](Docs/screenshots/new-quiz.png) | ![Quiz analytics](Docs/screenshots/analytics.png) |
+
+**Teacher dashboard**
+![Teacher dashboard with recent quizzes and sessions](Docs/screenshots/dashboard.png)
+
+_The interface is in French. Screenshots show the real frontend with sample data._
 
 ---
 
 ## Highlights
 
 - **Governed LLM integration** — works **offline** (Ollama, local, no data leaves the machine) or **online** (Anthropic / OpenAI / Mistral / NVIDIA / any OpenAI-compatible API). Provider is switchable from config; the API key is never committed, never logged.
-- **Secured, role-based** — Keycloak OIDC with `ADMIN` / `TEACHER` / `STUDENT` roles, JWT-protected Spring Boot API.
+- **Secured, role-based** — Keycloak OIDC with three roles: `ADMIN`, `ENSEIGNANT` (teacher) and `ETUDIANT` (student), JWT-protected Spring Boot API.
 - **Async generation pipeline** — document chunking, keyword extraction and question generation run asynchronously; the teacher can leave the page while a quiz is built.
 - **Real exports** — publish to **SCORM 2004** and **Moodle XML**.
 - **Professional delivery** — CI/CD (GitHub Actions + SonarQube quality gate), unit tests (JUnit 5 + Mockito, pytest), and a full Postman/Newman collection.
@@ -111,7 +116,7 @@ docker compose ps               # all services should be "healthy" / "running"
 
 ```
 # Documents
-POST   /api/v1/documents/upload            # Upload PDF (≤20 MB, TEACHER/ADMIN)
+POST   /api/v1/documents/upload            # Upload PDF (≤20 MB, ENSEIGNANT/ADMIN)
 GET    /api/v1/documents                   # My documents (paged)
 GET    /api/v1/documents/{id}/download-url # Pre-signed MinIO URL (1h)
 
